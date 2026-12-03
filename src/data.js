@@ -161,7 +161,7 @@ export const listProyek = [
   {
     id: 4,
     gambar: Proyek4,
-    nama: "Tugas Kelompok SPK",
+    nama: "Pemilihan Laptop SPK",
     desk: "Proyek tugas kelompok untuk membuat aplikasi web yang dapat membantu pengguna dalam memilih laptop yang sesuai dengan kebutuhan menggunakan metode Weighted Product (WP).",
     role: "Fullstack Developer",
     tools: ["PHP", "MySQL"],
