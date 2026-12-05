@@ -1,6 +1,5 @@
 import HeroImage from "/assets/hero-img.webp";
 
-
 const Image = {
   HeroImage,
 };
@@ -46,7 +45,7 @@ export const listTools = [
   {
     id: 4,
     gambar: Tools4,
-    nama: "Javascript",
+    nama: "JavaScript",
     ket: "Language",
     dad: "400",
   },
@@ -112,15 +111,13 @@ export const listTools = [
     nama: "GitHub",
     ket: "Repository",
     dad: "1300",
-  },  
+  },
 ];
 
 import Proyek1 from "/assets/proyek/proyek1.png";
 import Proyek2 from "/assets/proyek/proyek2.png";
 import Proyek3 from "/assets/proyek/proyek3.png";
 import Proyek4 from "/assets/proyek/proyek4.png";
-import Proyek5 from "/assets/proyek/proyek5.webp";
-import Proyek6 from "/assets/proyek/proyek6.webp";
 import Proyek7 from "/assets/proyek/proyek7.png";
 import Proyek8 from "/assets/proyek/proyek8.png";
 
@@ -130,8 +127,8 @@ export const listProyek = [
     gambar: Proyek1,
     nama: "Sistem Palang Pintu Otomatis dengan Face Recognition",
     desk: "Sistem palang pintu otomatis berbasis IoT dengan face recognition menggunakan Python dan OpenCV. Sistem mampu mengidentifikasi wajah pengguna secara real-time dan mengontrol akses pintu secara otomatis melalui integrasi web.",
-    tools: ["Javascript", "OpenCV", "Python", "TailwindCSS", "Flask", "MySQL", "ArduinoIDE", "CMake", "SwetAlert2"],
-    role: "Fullstack Developer",
+    tools: ["JavaScript", "OpenCV", "Python", "TailwindCSS", "Flask", "MySQL", "Arduino IDE", "CMake", "SweetAlert2"],
+    role: "Full-Stack Developer",
     github: "https://github.com/rae4321/sistem-palang-pintu-otomatis-face-recognition",
     link: "",
     dad: "200",
@@ -139,10 +136,10 @@ export const listProyek = [
   {
     id: 2,
     gambar: Proyek2,
-    nama: "Undangan Pernikahan",
-    desk: "Aplikasi web undangan pernikahan yang menampilkan informasi acara, galeri foto, dan fitur RSVP. Aplikasi ini dirancang dengan antarmuka yang responsif dan menarik menggunakan ReactJS dan TailwindCSS.",
+    nama: "Platform Undangan Pernikahan Digital Interaktif",
+    desk: "Aplikasi web undangan pernikahan digital yang menampilkan informasi acara, galeri foto, dan fitur RSVP real-time. Dirancang dengan antarmuka responsif dan interaktif menggunakan ReactJS, TailwindCSS, dan Supabase.",
     role: "Frontend Developer",
-    tools: ["ReactJS", "TailwindCSS", "Javascript", "supabase", "vite","vercel"],
+    tools: ["ReactJS", "TailwindCSS", "JavaScript", "Supabase", "Vite", "Vercel"],
     github: "https://github.com/rae4321/wedding-hani-andri",
     link: "https://wedding-hani-andri.vercel.app/",
     dad: "300",
@@ -150,8 +147,8 @@ export const listProyek = [
   {
     id: 3,
     gambar: Proyek3,
-    nama: "Web Iuran Pemeliharaan Lingkungan",
-    desk: "Aplikasi web untuk mengelola iuran pemeliharaan lingkungan di sebuah komplek perumahan, dengan fitur manajemen anggota, pencatatan iuran, dan laporan keuangan.",
+    nama: "Web Iuran Pemeliharaan Lingkungan (IPL)",
+    desk: "Aplikasi web untuk mengelola iuran pemeliharaan lingkungan di komplek perumahan, dilengkapi fitur manajemen data warga, pencatatan pembayaran iuran, serta laporan keuangan terstruktur.",
     tools: ["PHP", "MySQL", "Bootstrap", "AdminLTE"],
     role: "Backend Developer",
     github: "https://github.com/rae4321/project-kelompok-ipl",
@@ -161,9 +158,9 @@ export const listProyek = [
   {
     id: 4,
     gambar: Proyek4,
-    nama: "Pemilihan Laptop SPK",
-    desk: "Proyek tugas kelompok untuk membuat aplikasi web yang dapat membantu pengguna dalam memilih laptop yang sesuai dengan kebutuhan menggunakan metode Weighted Product (WP).",
-    role: "Fullstack Developer",
+    nama: "Sistem Pendukung Keputusan Pemilihan Laptop (SPK)",
+    desk: "Aplikasi web sistem pendukung keputusan yang membantu pengguna menentukan rekomendasi laptop terbaik sesuai kebutuhan dan anggaran menggunakan metode perhitungan Weighted Product (WP).",
+    role: "Full-Stack Developer",
     tools: ["PHP", "MySQL"],
     github: "https://github.com/rae4321/spk_pemilihan_laptop",
     link: "",
@@ -172,10 +169,10 @@ export const listProyek = [
   {
     id: 5,
     gambar: Proyek8,
-    nama: "Bridge Page",
-    desk: "Aplikasi web yang berfungsi sebagai jembatan antara pengguna dan layanan yang tersedia.",
-    role: "Fullstack Developer",
-    tools: ["React", "TailwindCSS", "vite", "cloudflare pages"],
+    nama: "Kurasi Pilihan — Web Katalog & Affiliate Bridge",
+    desk: "Aplikasi web katalog kurasi produk yang berfungsi sebagai halaman jembatan (bridge page) cepat dan ringan untuk menghubungkan pengguna dengan produk pilihan secara optimal.",
+    role: "Full-Stack Developer",
+    tools: ["React", "TailwindCSS", "Vite", "Cloudflare Pages"],
     github: "https://github.com/rae4321/bridge-page",
     link: "https://kurasipilihan.my.id/",
     dad: "600",
@@ -183,14 +180,14 @@ export const listProyek = [
   {
     id: 6,
     gambar: Proyek7,
-    nama: "Dapur Mamaza",
-    desk: "Aplikasi web untuk mengelola pesanan makanan dan minuman di Dapur Mamaza, dengan fitur manajemen menu, pemesanan online, dan laporan penjualan.",
-    tools: ["TypeScript", "JavaScript", "React", "TailwindCSS", "vite", "vercel"],
+    nama: "Dapur Mamaza — Web Pemesanan Makanan Online",
+    desk: "Aplikasi web untuk mengelola pesanan makanan dan minuman di Dapur Mamaza, dilengkapi fitur manajemen menu, pemesanan online terintegrasi, dan laporan penjualan.",
+    tools: ["TypeScript", "JavaScript", "React", "TailwindCSS", "Vite", "Vercel"],
     role: "Frontend Developer",
     github: "https://github.com/rae4321/dapur-mamaza",
     link: "https://dapurmamaza.vercel.app/",
     dad: "700",
-  }
+  },
 ];
 
 import Sertifikat1 from "/assets/sertifikat/sertifikat1.webp";
@@ -199,7 +196,6 @@ import Sertifikat3 from "/assets/sertifikat/sertifikat3.jpg";
 import Sertifikat4 from "/assets/sertifikat/sertifikat4.jpeg";
 import Sertifikat5 from "/assets/sertifikat/sertifikat5.jpg";
 import Sertifikat6 from "/assets/sertifikat/sertifikat6.jpg";
-import { g, label, li, link } from "framer-motion/client";
 
 export const listSertifikat = [
   {
@@ -213,8 +209,8 @@ export const listSertifikat = [
   {
     id: 2,
     gambar: Sertifikat2,
-    nama: "Sertifikat Javascript",
-    ket: "Sertifikat yang menunjukkan keahlian dalam pengembangan aplikasi web menggunakan Javascript.",
+    nama: "Sertifikat JavaScript",
+    ket: "Sertifikat yang menunjukkan keahlian dalam pengembangan aplikasi web menggunakan JavaScript.",
     link: "js.pdf",
     dad: "300",
   },
@@ -227,12 +223,12 @@ export const listSertifikat = [
     dad: "400",
   },
   {
-      id: 4,
-      gambar: Sertifikat4,
-      nama: "Sertifikat SQL",
-      ket: "Sertifikat yang menunjukkan keahlian dalam pengembangan database menggunakan SQL.",
-      link: "SQL.pdf",
-      dad: "500",
+    id: 4,
+    gambar: Sertifikat4,
+    nama: "Sertifikat SQL",
+    ket: "Sertifikat yang menunjukkan keahlian dalam pengembangan database menggunakan SQL.",
+    link: "SQL.pdf",
+    dad: "500",
   },
   {
     id: 5,

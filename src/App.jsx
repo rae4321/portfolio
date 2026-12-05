@@ -25,6 +25,7 @@ import {
   SiClaudecode,
   SiCloudflare,
   SiCloudflarepages,
+  SiYoutube,
 } from 'react-icons/si';
 import { FaLinkedinIn } from 'react-icons/fa';
 import { Routes, Route, Link } from 'react-router-dom';
@@ -33,6 +34,7 @@ import NotFound from './components/pages/NotFound.jsx';
 import UiverseButton from './components/UiverseButton.jsx';
 import Card from './components/Card';
 import AlertToast from './components/AlertToast';
+import TechBadge from './components/TechBadge';
 
 const techLogos = [
   { node: <SiReact />, title: "React", href: "https://react.dev", hoverColor: "#61dafb" },
@@ -57,13 +59,13 @@ const techLogos = [
 ];
 
 const SectionDivider = () => (
-  <div className="pointer-events-none absolute inset-x-0 bottom-0 z-40 h-0.75 bg-zinc-800" />
+  <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 z-40 h-0.75 bg-zinc-800" />
 );
 
 function Home() {
   const roles = ["Web Developer", "Frontend Developer", "Backend Developer"];
   const [roleIndex, setRoleIndex] = useState(0);
-  const [statusKirim, setStatusKirim] = useState("idle"); // "idle" | "loading" | "success" | "error"
+  const [statusKirim, setStatusKirim] = useState("idle");
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -100,15 +102,19 @@ function Home() {
   }, []);
 
   return (
-    <>
+    <main>
       {/* Hero Section */}
       <section
         id="home"
+        aria-label="Perkenalan Rae Triadi"
         className="relative flex w-full flex-col justify-between overflow-hidden"
         style={{ height: "calc(100svh - 80px)", minHeight: "540px" }}
       >
-        {/* LAYER 1 (Belakang): Teks Solid */}
-        <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center select-none pb-8">
+        {/* LAYER 1 (Belakang): Teks Dekoratif Solid (Disembunyikan dari crawler agar tidak duplikat) */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center select-none pb-8"
+        >
           <div className="w-full text-center animate__animated animate__fadeIn">
             <span
               style={{
@@ -129,7 +135,7 @@ function Home() {
         <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex items-end justify-center select-none">
           <img
             src="/no-bg-hero2.png"
-            alt="Rae Triadi"
+            alt="Foto profil Rae Triadi — Full-Stack Web Developer"
             draggable="false"
             style={{
               height: "clamp(360px, 76svh, 760px)",
@@ -139,10 +145,10 @@ function Home() {
           />
         </div>
 
-        {/* LAYER 3 (Depan): Subjudul + Teks Outline */}
+        {/* LAYER 3 (Depan): Subjudul + Teks Outline Dekoratif */}
         <div className="pointer-events-none absolute inset-0 z-30 flex items-center justify-center select-none pb-8">
           <div className="w-full text-center animate__animated animate__fadeIn">
-            <span
+            <div
               style={{
                 fontFamily: "'Anton', sans-serif",
                 fontSize: "clamp(4.2rem, 19vw, 19.5rem)",
@@ -152,7 +158,7 @@ function Home() {
               className="relative inline-block whitespace-nowrap uppercase"
             >
               {/* Subjudul sejajar kiri tepat di atas huruf P */}
-              <div
+              <p
                 style={{
                   fontFamily: "'Poppins', sans-serif",
                   fontSize: "clamp(11px, 1.15vw, 15px)",
@@ -160,54 +166,61 @@ function Home() {
                 }}
                 className="pointer-events-none absolute bottom-full left-0 mb-2 flex items-center gap-1.5 text-left font-normal tracking-normal normal-case whitespace-nowrap sm:mb-3"
               >
-                <span>Focusing on</span>
+                <span>Focusing on </span>
                 <span className="font-semibold text-lime-400">
                   {roles[roleIndex]}
                 </span>
-              </div>
+              </p>
 
               {/* Huruf pinggir transparan total, bagian tengah ber-outline */}
-              <span style={{ color: "transparent", WebkitTextFillColor: "transparent" }}>DE</span>
-              <span
-                style={{
-                  color: "transparent",
-                  WebkitTextFillColor: "transparent",
-                  WebkitTextStroke: "clamp(1.5px, 0.16vw, 2.2px) #EADCC0",
-                }}
-              >
-                VELOP
+              <span aria-hidden="true">
+                <span style={{ color: "transparent", WebkitTextFillColor: "transparent" }}>DE</span>
+                <span
+                  style={{
+                    color: "transparent",
+                    WebkitTextFillColor: "transparent",
+                    WebkitTextStroke: "clamp(1.5px, 0.16vw, 2.2px) #EADCC0",
+                  }}
+                >
+                  VELOP
+                </span>
+                <span style={{ color: "transparent", WebkitTextFillColor: "transparent" }}>ER</span>
               </span>
-              <span style={{ color: "transparent", WebkitTextFillColor: "transparent" }}>ER</span>
-            </span>
+            </div>
           </div>
         </div>
 
-        {/* BOTTOM BAR: Nama (Kiri) & Download CV + Explore Projects (Kanan) */}
+        {/* BOTTOM BAR: H1 Utama (Kiri) & Download CV + Explore Projects (Kanan) */}
         <div
           className="z-40 mt-auto flex w-full items-end justify-between"
           style={{ padding: "clamp(16px, 2vw, 26px) clamp(18px, 3.5vw, 52px)" }}
         >
           <div className="flex items-center gap-4">
-            <p
+            {/* SATU-SATUNYA H1 di halaman untuk SEO optimal */}
+            <h1
               style={{ fontSize: "clamp(10px, 1.1vw, 13px)", letterSpacing: "0.12em" }}
               className="font-medium uppercase whitespace-nowrap"
             >
               RAE TRIADI
-            </p>
+              <span className="sr-only"> — Full-Stack &amp; Frontend Web Developer</span>
+            </h1>
+
             <div className="hidden sm:flex items-center gap-3 text-sm">
               <a
                 href="https://github.com/rae4321"
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
+                aria-label="Profil GitHub Rae Triadi"
                 className="hover:opacity-100 hover:text-lime-400 transition"
               >
                 <SiGithub />
               </a>
               <a
                 href="mailto:jkotriady@gmail.com"
+                aria-label="Kirim email ke Rae Triadi"
                 className="hover:opacity-100 hover:text-lime-400 transition"
               >
-                <i className="ri-mail-line"></i>
+                <i className="ri-mail-line" aria-hidden="true"></i>
               </a>
             </div>
           </div>
@@ -222,7 +235,7 @@ function Home() {
               className="inline-flex items-center gap-1.5 transition hover:opacity-100 hover:text-lime-400"
             >
               <span>DOWNLOAD CV</span>
-              <i className="ri-download-line"></i>
+              <i className="ri-download-line" aria-hidden="true"></i>
             </a>
             <a
               href="#proyek"
@@ -230,7 +243,7 @@ function Home() {
             >
               <span>LIHAT PROYEK</span>
               <span className="inline-block transition-transform duration-300 group-hover:translate-y-0.5">
-                <i className="ri-arrow-down-line"></i>
+                <i className="ri-arrow-down-line" aria-hidden="true"></i>
               </span>
             </a>
           </div>
@@ -240,7 +253,7 @@ function Home() {
       </section>
 
       {/* Tentang & Tools */}
-      <div className="relative tentang mt-10 py-20" id="tentang">
+      <section className="relative tentang mt-10 py-20" id="tentang" aria-label="Tentang Rae Triadi">
         <Card
           title="ABOUT_ME.TXT"
           variant="white"
@@ -256,15 +269,15 @@ function Home() {
             <div className="flex items-center justify-between pt-6 border-t-[3px] border-black dark:border-zinc-700">
               <div className="flex items-center gap-8 sm:gap-12">
                 <div>
-                  <h1 className="text-3xl sm:text-4xl font-black mb-1">
+                  <p className="text-3xl sm:text-4xl font-black mb-1">
                     4<span className="text-amber-400">+</span>
-                  </h1>
+                  </p>
                   <p className="text-sm sm:text-base font-semibold opacity-80">Proyek Selesai</p>
                 </div>
                 <div>
-                  <h1 className="text-3xl sm:text-4xl font-black mb-1">
+                  <p className="text-3xl sm:text-4xl font-black mb-1">
                     2<span className="text-amber-400">+</span>
-                  </h1>
+                  </p>
                   <p className="text-sm sm:text-base font-semibold opacity-80">Tahun Pengalaman</p>
                 </div>
               </div>
@@ -274,9 +287,9 @@ function Home() {
 
         {/* Tools Section */}
         <div className="tools mt-32">
-          <h1 className="text-center text-4xl/snug mb-4" data-aos="fade-up" data-aos-duration="1000">
+          <h2 className="text-center text-4xl/snug mb-4" data-aos="fade-up" data-aos-duration="1000">
             Tools yang dipakai
-          </h1>
+          </h2>
           <p
             className="text-base text-center opacity-50"
             data-aos="fade-up"
@@ -298,13 +311,18 @@ function Home() {
         </div>
 
         <SectionDivider />
-      </div>
+      </section>
 
       {/* Proyek */}
-      <div className="relative proyek mt-10 py-20" id="proyek">
-        <h1 className="text-center text-4xl/snug mb-4" data-aos="fade-up" data-aos-duration="1000">
+      <section className="relative proyek mt-10 py-20" id="proyek" aria-labelledby="heading-proyek">
+        <h2
+          id="heading-proyek"
+          className="text-center text-4xl/snug mb-4"
+          data-aos="fade-up"
+          data-aos-duration="1000"
+        >
           Proyek
-        </h1>
+        </h2>
         <p
           className="text-base text-center opacity-50"
           data-aos="fade-up"
@@ -320,7 +338,7 @@ function Home() {
           data-aos-duration="1000"
         >
           {listProyek.map((proyek) => (
-            <div
+            <article
               key={proyek.id}
               className="p-4 adaptive-card border border-zinc-500 rounded-md flex flex-col"
               data-aos="fade-up"
@@ -329,15 +347,35 @@ function Home() {
             >
               <img
                 src={proyek.gambar}
-                alt={proyek.nama}
+                alt={`Tampilan proyek ${proyek.nama} oleh Rae Triadi`}
                 loading="lazy"
                 className="w-full h-48 object-cover rounded-md"
               />
 
               <div className="flex flex-col flex-1">
-                <h1 className="text-2xl text-center my-4 line-clamp-2 min-h-16 flex items-center justify-center">
+                <h3 className="text-2xl text-center my-4 line-clamp-2 min-h-16 flex items-center justify-center">
                   {proyek.nama}
-                </h1>
+                </h3>
+
+                {/* Menampilkan deskripsi singkat jika ada di data.js agar terindeks Google */}
+                {proyek.desk && (
+                  <p className="text-sm opacity-75 text-center line-clamp-3 mb-3 px-2">
+                    {proyek.desk}
+                  </p>
+                )}
+
+                {Array.isArray(proyek.tools) && proyek.tools.length > 0 && (
+  <div className="flex flex-wrap justify-center gap-1.5 mb-4 px-2">
+    {proyek.tools.slice(0, 4).map((tool, index) => (
+      <TechBadge key={index} name={tool} />
+    ))}
+    {proyek.tools.length > 4 && (
+      <span className="text-xs px-2 py-0.5 rounded bg-zinc-800/80 text-zinc-400 border border-zinc-700 self-center">
+        +{proyek.tools.length - 4}
+      </span>
+    )}
+  </div>
+)}
 
                 <div className="mt-auto pt-4 px-1 pb-1 text-center flex gap-2">
                   <UiverseButton
@@ -349,18 +387,23 @@ function Home() {
                   </UiverseButton>
                 </div>
               </div>
-            </div>
+            </article>
           ))}
         </div>
 
         <SectionDivider />
-      </div>
+      </section>
 
       {/* Sertifikat */}
-      <div className="relative proyek mt-10 py-20" id="sertifikat">
-        <h1 className="text-center text-4xl/snug mb-4" data-aos="fade-up" data-aos-duration="1000">
+      <section className="relative proyek mt-10 py-20" id="sertifikat" aria-labelledby="heading-sertifikat">
+        <h2
+          id="heading-sertifikat"
+          className="text-center text-4xl/snug mb-4"
+          data-aos="fade-up"
+          data-aos-duration="1000"
+        >
           Sertifikat
-        </h1>
+        </h2>
         <p
           className="text-base text-center opacity-50"
           data-aos="fade-up"
@@ -376,7 +419,7 @@ function Home() {
           data-aos-duration="1000"
         >
           {listSertifikat.map((sertifikat) => (
-            <div
+            <article
               key={sertifikat.id}
               className="p-4 adaptive-card border border-zinc-500 rounded-md flex flex-col"
               data-aos="fade-up"
@@ -385,15 +428,15 @@ function Home() {
             >
               <img
                 src={sertifikat.gambar}
-                alt={sertifikat.nama}
+                alt={`${sertifikat.nama} — Rae Triadi`}
                 loading="lazy"
                 className="w-full h-48 object-cover rounded-md"
               />
 
               <div className="flex flex-col flex-1">
-                <h1 className="text-2xl text-center my-4 line-clamp-2 min-h-16 flex items-center justify-center">
+                <h3 className="text-2xl text-center my-4 line-clamp-2 min-h-16 flex items-center justify-center">
                   {sertifikat.nama}
-                </h1>
+                </h3>
                 <div className="mt-auto pt-4 px-1 pb-1 text-center flex gap-2">
                   <UiverseButton
                     href={sertifikat.link && sertifikat.link.trim() !== "" ? sertifikat.link : undefined}
@@ -405,18 +448,18 @@ function Home() {
                   </UiverseButton>
                 </div>
               </div>
-            </div>
+            </article>
           ))}
         </div>
 
         <SectionDivider />
-      </div>
+      </section>
 
       {/* Contact */}
-      <div className="relative contact mt-10 py-20 sm:px-10 px-0" id="kontak">
-        <h1 className="text-4xl mb-2 text-center" data-aos="fade-up" data-aos-duration="1000">
+      <section className="relative contact mt-10 py-20 sm:px-10 px-0" id="kontak" aria-labelledby="heading-kontak">
+        <h2 id="heading-kontak" className="text-4xl mb-2 text-center" data-aos="fade-up" data-aos-duration="1000">
           Kontak
-        </h1>
+        </h2>
         <p
           className="text-base/loose text-center mb-10 opacity-50"
           data-aos="fade-up"
@@ -441,8 +484,11 @@ function Home() {
 
             <div className="flex flex-col gap-5">
               <div className="flex flex-col gap-2">
-                <label className="font-bold text-sm uppercase tracking-wide">Nama Lengkap</label>
+                <label htmlFor="nama" className="font-bold text-sm uppercase tracking-wide">
+                  Nama Lengkap
+                </label>
                 <input
+                  id="nama"
                   type="text"
                   name="nama"
                   placeholder="Masukkan Nama..."
@@ -452,8 +498,11 @@ function Home() {
               </div>
 
               <div className="flex flex-col gap-2">
-                <label className="font-bold text-sm uppercase tracking-wide">Email</label>
+                <label htmlFor="email" className="font-bold text-sm uppercase tracking-wide">
+                  Email
+                </label>
                 <input
+                  id="email"
                   type="email"
                   name="email"
                   placeholder="Masukkan Email..."
@@ -463,7 +512,9 @@ function Home() {
               </div>
 
               <div className="flex flex-col gap-2">
-                <label htmlFor="pesan" className="font-bold text-sm uppercase tracking-wide">Pesan</label>
+                <label htmlFor="pesan" className="font-bold text-sm uppercase tracking-wide">
+                  Pesan
+                </label>
                 <textarea
                   name="pesan"
                   id="pesan"
@@ -488,7 +539,7 @@ function Home() {
         </Card>
 
         <SectionDivider />
-      </div>
+      </section>
 
       {/* Floating Alert Toast di Pojok Kanan Bawah */}
       {(statusKirim === "success" || statusKirim === "error") && (
@@ -505,7 +556,7 @@ function Home() {
           />
         </div>
       )}
-    </>
+    </main>
   );
 }
 
