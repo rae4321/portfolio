@@ -4,7 +4,6 @@ import { listTools, listProyek, listSertifikat } from "./data";
 import Lanyard from './components/Lanyard.jsx';
 import SplashCursor from './components/SplashCursor.jsx';
 import LogoLoop from './components/LogoLoop.jsx';
-import TechText from './components/TechText.jsx';
 import {
   SiReact,
   SiTailwindcss,
@@ -67,32 +66,43 @@ function Home() {
   const [roleIndex, setRoleIndex] = useState(0);
   const [statusKirim, setStatusKirim] = useState("idle");
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    setStatusKirim("loading");
+const handleSubmit = async (e) => {
+  e.preventDefault();
+  setStatusKirim("loading");
 
-    const formData = new FormData(e.target);
+  const formData = new FormData(e.target);
+  const namaPengirim = formData.get("nama")?.trim() || "Pengunjung";
 
-    try {
-      const response = await fetch("https://formsubmit.co/ajax/jkotriady@gmail.com", {
-        method: "POST",
-        headers: {
-          Accept: "application/json",
-        },
-        body: formData,
-      });
+  formData.append("access_key", "f6c9fa05-042b-45c2-b93b-f9e2b84b954c");
+  formData.append("subject", `Pesan Baru dari ${namaPengirim}`);
+  formData.append("from_name", namaPengirim);
 
-      if (response.ok) {
-        setStatusKirim("success");
-        e.target.reset();
-        setTimeout(() => setStatusKirim("idle"), 5000);
-      } else {
-        setStatusKirim("error");
-      }
-    } catch (error) {
+  const object = Object.fromEntries(formData);
+  const json = JSON.stringify(object);
+
+  try {
+    const response = await fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
+      body: json,
+    });
+
+    const result = await response.json();
+
+    if (result.success) {
+      setStatusKirim("success");
+      e.target.reset();
+      setTimeout(() => setStatusKirim("idle"), 5000);
+    } else {
       setStatusKirim("error");
     }
-  };
+  } catch (error) {
+    setStatusKirim("error");
+  }
+};
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -108,7 +118,7 @@ function Home() {
         id="home"
         aria-label="Perkenalan Rae Triadi"
         className="relative flex w-full flex-col justify-between overflow-hidden"
-        style={{ height: "calc(100svh - 80px)", minHeight: "540px" }}
+        style={{ height: "calc(10svh - 80px)", minHeight: "540px" }}
       >
         {/* LAYER 1 (Belakang): Teks Dekoratif Solid (Disembunyikan dari crawler agar tidak duplikat) */}
         <div
@@ -134,7 +144,7 @@ function Home() {
         {/* LAYER 2 (Tengah): Foto Profil menempel di bawah */}
         <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex items-end justify-center select-none">
           <img
-            src="/no-bg-hero2.png"
+            src="/hero_TI.png"
             alt="Foto profil Rae Triadi — Full-Stack Web Developer"
             draggable="false"
             style={{
@@ -174,7 +184,7 @@ function Home() {
 
               {/* Huruf pinggir transparan total, bagian tengah ber-outline */}
               <span aria-hidden="true">
-                <span style={{ color: "transparent", WebkitTextFillColor: "transparent" }}>DE</span>
+                <span style={{ color: "transparent", WebkitTextFillColor: "transparent" }}>DEV</span>
                 <span
                   style={{
                     color: "transparent",
@@ -182,9 +192,9 @@ function Home() {
                     WebkitTextStroke: "clamp(1.5px, 0.16vw, 2.2px) #EADCC0",
                   }}
                 >
-                  VELOP
+                  ELO
                 </span>
-                <span style={{ color: "transparent", WebkitTextFillColor: "transparent" }}>ER</span>
+                <span style={{ color: "transparent", WebkitTextFillColor: "transparent" }}>PER</span>
               </span>
             </div>
           </div>
@@ -206,6 +216,17 @@ function Home() {
             </h1>
 
             <div className="hidden sm:flex items-center gap-3 text-sm">
+
+              <a
+                href="mailto:jkotriady@gmail.com"
+                aria-label="Kirim email ke Rae Triadi"
+                className="hover:opacity-100 hover:text-lime-400 transition"
+              >
+                <i className="ri-mail-line" aria-hidden="true"></i>
+              </a>
+              <a href="https://www.linkedin.com/in/rae-triadi-990513215/">
+                <FaLinkedinIn className="hover:opacity-100 hover:text-lime-400 transition" />
+              </a>
               <a
                 href="https://github.com/rae4321"
                 target="_blank"
@@ -214,13 +235,6 @@ function Home() {
                 className="hover:opacity-100 hover:text-lime-400 transition"
               >
                 <SiGithub />
-              </a>
-              <a
-                href="mailto:jkotriady@gmail.com"
-                aria-label="Kirim email ke Rae Triadi"
-                className="hover:opacity-100 hover:text-lime-400 transition"
-              >
-                <i className="ri-mail-line" aria-hidden="true"></i>
               </a>
             </div>
           </div>
@@ -365,17 +379,17 @@ function Home() {
                 )}
 
                 {Array.isArray(proyek.tools) && proyek.tools.length > 0 && (
-  <div className="flex flex-wrap justify-center gap-1.5 mb-4 px-2">
-    {proyek.tools.slice(0, 4).map((tool, index) => (
-      <TechBadge key={index} name={tool} />
-    ))}
-    {proyek.tools.length > 4 && (
-      <span className="text-xs px-2 py-0.5 rounded bg-zinc-800/80 text-zinc-400 border border-zinc-700 self-center">
-        +{proyek.tools.length - 4}
-      </span>
-    )}
-  </div>
-)}
+              <div className="flex flex-wrap justify-center gap-1.5 mb-4 px-2">
+                {proyek.tools.slice(0, 4).map((tool, index) => (
+                  <TechBadge key={index} name={tool} />
+                ))}
+                {proyek.tools.length > 4 && (
+                  <span className="text-xs px-2 py-0.5 rounded bg-zinc-800/80 text-zinc-400 border border-zinc-700 self-center">
+                    +{proyek.tools.length - 4}
+                  </span>
+                )}
+              </div>
+            )}
 
                 <div className="mt-auto pt-4 px-1 pb-1 text-center flex gap-2">
                   <UiverseButton
@@ -479,51 +493,48 @@ function Home() {
           data-aos-delay="500"
         >
           <form onSubmit={handleSubmit} className="p-2 sm:p-4" autoComplete="off">
-            <input type="hidden" name="_captcha" value="false" />
-            <input type="hidden" name="_subject" value="Pesan Baru dari Portofolio!" />
+  <div className="flex flex-col gap-5">
+    <div className="flex flex-col gap-2">
+      <label htmlFor="nama" className="font-bold text-sm uppercase tracking-wide">
+        Nama Lengkap
+      </label>
+      <input
+        id="nama"
+        type="text"
+        name="nama"
+        placeholder="Masukkan Nama..."
+        className="border-2 border-black dark:border-zinc-500 bg-transparent p-2.5 focus:outline-none focus:shadow-[4px_4px_0_#000] transition-all"
+        required
+      />
+    </div>
 
-            <div className="flex flex-col gap-5">
-              <div className="flex flex-col gap-2">
-                <label htmlFor="nama" className="font-bold text-sm uppercase tracking-wide">
-                  Nama Lengkap
-                </label>
-                <input
-                  id="nama"
-                  type="text"
-                  name="nama"
-                  placeholder="Masukkan Nama..."
-                  className="border-2 border-black dark:border-zinc-500 bg-transparent p-2.5 focus:outline-none focus:shadow-[4px_4px_0_#000] transition-all"
-                  required
-                />
-              </div>
+    <div className="flex flex-col gap-2">
+      <label htmlFor="email" className="font-bold text-sm uppercase tracking-wide">
+        Email
+      </label>
+      <input
+        id="email"
+        type="email"
+        name="email"
+        placeholder="Masukkan Email..."
+        className="border-2 border-black dark:border-zinc-500 bg-transparent p-2.5 focus:outline-none focus:shadow-[4px_4px_0_#000] transition-all"
+        required
+      />
+    </div>
 
-              <div className="flex flex-col gap-2">
-                <label htmlFor="email" className="font-bold text-sm uppercase tracking-wide">
-                  Email
-                </label>
-                <input
-                  id="email"
-                  type="email"
-                  name="email"
-                  placeholder="Masukkan Email..."
-                  className="border-2 border-black dark:border-zinc-500 bg-transparent p-2.5 focus:outline-none focus:shadow-[4px_4px_0_#000] transition-all"
-                  required
-                />
-              </div>
-
-              <div className="flex flex-col gap-2">
-                <label htmlFor="pesan" className="font-bold text-sm uppercase tracking-wide">
-                  Pesan
-                </label>
-                <textarea
-                  name="pesan"
-                  id="pesan"
-                  rows="6"
-                  placeholder="Pesan..."
-                  className="border-2 border-black dark:border-zinc-500 bg-transparent p-2.5 focus:outline-none focus:shadow-[4px_4px_0_#000] transition-all"
-                  required
-                ></textarea>
-              </div>
+    <div className="flex flex-col gap-2">
+      <label htmlFor="pesan" className="font-bold text-sm uppercase tracking-wide">
+        Pesan
+      </label>
+      <textarea
+        name="pesan"
+        id="pesan"
+        rows="6"
+        placeholder="Pesan..."
+        className="border-2 border-black dark:border-zinc-500 bg-transparent p-2.5 focus:outline-none focus:shadow-[4px_4px_0_#000] transition-all"
+        required
+      ></textarea>
+    </div>
 
               <div className="text-center pt-2">
                 <button

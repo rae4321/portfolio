@@ -31,15 +31,6 @@ const Footer = () => {
           >
             <i className="ri-github-fill ri-2x" aria-hidden="true"></i>
           </a>
-          <a
-            href="https://wa.me/6285887920128?text=Halo%20Rae%2C%20saya%20melihat%20portfolio%20kamu%20dan%20tertarik%20untuk%20diskusi."
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Hubungi Rae Triadi via WhatsApp"
-            className="hover:text-lime-400 transition"
-          >
-            <i className="ri-whatsapp-fill ri-2x" aria-hidden="true"></i>
-          </a>
         </div>
       </div>
 
