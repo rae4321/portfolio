@@ -184,7 +184,7 @@ const handleSubmit = async (e) => {
 
               {/* Huruf pinggir transparan total, bagian tengah ber-outline */}
               <span aria-hidden="true">
-                <span style={{ color: "transparent", WebkitTextFillColor: "transparent" }}>DEV</span>
+                <span style={{ color: "transparent", WebkitTextFillColor: "transparent" }}>D</span>
                 <span
                   style={{
                     color: "transparent",
@@ -192,9 +192,9 @@ const handleSubmit = async (e) => {
                     WebkitTextStroke: "clamp(1.5px, 0.16vw, 2.2px) #EADCC0",
                   }}
                 >
-                  ELO
+                  EVELOP
                 </span>
-                <span style={{ color: "transparent", WebkitTextFillColor: "transparent" }}>PER</span>
+                <span style={{ color: "transparent", WebkitTextFillColor: "transparent" }}>ER</span>
               </span>
             </div>
           </div>
