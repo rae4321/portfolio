@@ -118,7 +118,7 @@ const handleSubmit = async (e) => {
         id="home"
         aria-label="Perkenalan Rae Triadi"
         className="relative flex w-full flex-col justify-between overflow-hidden"
-        style={{ height: "calc(80svh - 80px)", minHeight: "540px" }}
+        style={{ height: "calc(100svh - 80px)", minHeight: "540px" }}
       >
         {/* LAYER 1 (Belakang): Teks Dekoratif Solid (Disembunyikan dari crawler agar tidak duplikat) */}
         <div
