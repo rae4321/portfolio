@@ -12,6 +12,9 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/letter-r.png" />
     <link rel="shortcut icon" href="/letter-r.png" />
 
+    <!-- Preload Gambar Utama (Hero LCP) -->
+    <link rel="preload" as="image" href="/hero_TI.webp" type="image/webp" fetchpriority="high" />
+
     <!-- Primary Meta Tags -->
     <title>Rae Triadi | Full-Stack Developer</title>
     <meta name="title" content="Rae Triadi | Full-Stack Developer" />
@@ -49,13 +52,21 @@
     />
     <meta name="twitter:image" content="https://www.raetriadi.tech/og-preview.png" />
 
-    <!-- FONT POPPINS & ANTON -->
+    <!-- FONT POPPINS, MONTSERRAT & ANTON (Non-Render-Blocking) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
+      rel="preload"
+      as="style"
       href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@600;700;900&family=Poppins:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
+      onload="this.onload=null;this.rel='stylesheet'"
     />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@600;700;900&family=Poppins:wght@400;500;600;700&display=swap"
+      />
+    </noscript>
 
     <!-- Referensi Struktur Konten untuk AI / Agentic Browsing -->
     <link rel="alternate" type="text/plain" title="LLMs.txt" href="https://www.raetriadi.tech/llms.txt" />
