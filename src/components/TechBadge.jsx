@@ -84,7 +84,7 @@ const TechBadge = ({ name }) => {
   const iconColor = matched ? matched.color : 'text-blue-400';
 
   return (
-    <span className="inline-flex items-center gap-2 py-1.5 px-3.5 text-sm font-medium border border-zinc-500 rounded-md adaptive-card hover:border-blue-400 hover:-translate-y-0.5 transition-all cursor-default">
+    <span aria-hidden="true" className="inline-flex items-center gap-2 py-1.5 px-3.5 text-sm font-medium border border-zinc-500 rounded-md adaptive-card hover:border-blue-400 hover:-translate-y-0.5 transition-all cursor-default">
       <IconComponent className={`text-base shrink-0 ${iconColor}`} />
       <span>{name}</span>
     </span>

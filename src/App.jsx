@@ -149,7 +149,7 @@ function Home() {
           <img
             src="/hero_TI.webp"
             alt="Foto profil Rae Triadi — Full-Stack Web Developer"
-            width="600"
+            width="676"
             height="760"
             fetchPriority="high"
             decoding="async"
@@ -164,7 +164,7 @@ function Home() {
 
         {/* LAYER 3 (Depan): Subjudul + Teks Outline Dekoratif */}
         <div className="pointer-events-none absolute inset-0 z-30 flex items-center justify-center select-none pb-8">
-          <div className="w-full text-center animate__animated animate__fadeIn">
+          <div className="w-full text-center">
             <div
               style={{
                 fontFamily: "'Anton', sans-serif",

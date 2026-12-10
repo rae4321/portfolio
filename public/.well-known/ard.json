@@ -1,0 +1,28 @@
+{
+  "version": "1.0",
+  "name": "Rae Triadi — Full-Stack Developer Portfolio",
+  "description": "Portofolio resmi Rae Triadi, lulusan Teknik Informatika dengan fokus pada pengembangan web modern (React, Laravel, Supabase) dan sistem berbasis Internet of Things (IoT).",
+  "url": "https://www.raetriadi.tech",
+  "documentation": "https://www.raetriadi.tech/llms.txt",
+  "resources": [
+    {
+      "name": "llms.txt",
+      "type": "documentation",
+      "url": "https://www.raetriadi.tech/llms.txt",
+      "mediaType": "text/plain"
+    },
+    {
+      "name": "sitemap",
+      "type": "sitemap",
+      "url": "https://www.raetriadi.tech/sitemap.xml",
+      "mediaType": "application/xml"
+    }
+  ],
+  "tools": [
+    {
+      "name": "kirim_pesan_kontak",
+      "description": "Mengirim pesan atau pertanyaan kerja sama langsung ke email Rae Triadi.",
+      "url": "https://www.raetriadi.tech/#kontak"
+    }
+  ]
+}
