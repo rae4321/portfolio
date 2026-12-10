@@ -1,0 +1,19 @@
+# Rae Triadi — Full-Stack Web Developer
+
+> Portofolio resmi Rae Triadi, lulusan Teknik Informatika Universitas Pamulang yang berfokus pada pengembangan aplikasi web modern (React, Laravel, Supabase), desain antarmuka (UI/UX), dan sistem berbasis Internet of Things (IoT).
+
+## Halaman Utama
+- [Beranda](https://www.raetriadi.tech/): Profil, keahlian teknis, daftar proyek unggulan, sertifikat, dan formulir kontak.
+
+## Proyek Unggulan
+- [Sistem Palang Pintu Otomatis dengan Face Recognition](https://www.raetriadi.tech/proyek/1): Sistem keamanan gerbang berbasis IoT menggunakan Python, OpenCV, Flask, MySQL, dan mikrokontroler.
+- [Platform Undangan Pernikahan Digital Interaktif](https://www.raetriadi.tech/proyek/2): Aplikasi web undangan responsif dengan galeri dan RSVP real-time berbasis ReactJS, TailwindCSS, dan Supabase.
+- [Web Iuran Pemeliharaan Lingkungan (IPL)](https://www.raetriadi.tech/proyek/3): Sistem pengelolaan data warga, pembayaran iuran, dan laporan keuangan berbasis PHP dan MySQL.
+- [Sistem Pendukung Keputusan Pemilihan Laptop (SPK)](https://www.raetriadi.tech/proyek/4): Aplikasi rekomendasi spesifikasi laptop menggunakan metode Weighted Product (WP).
+- [Kurasi Pilihan — Web Katalog & Affiliate Bridge](https://www.raetriadi.tech/proyek/5): Katalog produk ringan berbasis React, Vite, dan Cloudflare Pages.
+- [Dapur Mamaza — Web Pemesanan Makanan Online](https://www.raetriadi.tech/proyek/6): Sistem manajemen menu dan pemesanan makanan online berbasis React dan TypeScript.
+
+## Kontak & Profil Publik
+- Email: jkotriady@gmail.com
+- LinkedIn: https://www.linkedin.com/in/rae-triadi-990513215/
+- GitHub: https://github.com/rae4321

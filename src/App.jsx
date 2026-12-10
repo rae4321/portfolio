@@ -144,7 +144,7 @@ const handleSubmit = async (e) => {
         {/* LAYER 2 (Tengah): Foto Profil menempel di bawah */}
         <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex items-end justify-center select-none">
           <img
-            src="/hero_TI.png"
+            src="/hero_TI.webp"
             alt="Foto profil Rae Triadi — Full-Stack Web Developer"
             draggable="false"
             style={{
@@ -184,7 +184,7 @@ const handleSubmit = async (e) => {
 
               {/* Huruf pinggir transparan total, bagian tengah ber-outline */}
               <span aria-hidden="true">
-                <span style={{ color: "transparent", WebkitTextFillColor: "transparent" }}>D</span>
+                <span style={{ color: "transparent", WebkitTextFillColor: "transparent" }}></span>
                 <span
                   style={{
                     color: "transparent",
@@ -192,9 +192,9 @@ const handleSubmit = async (e) => {
                     WebkitTextStroke: "clamp(1.5px, 0.16vw, 2.2px) #EADCC0",
                   }}
                 >
-                  EVELOP
+                  DEVELOPER
                 </span>
-                <span style={{ color: "transparent", WebkitTextFillColor: "transparent" }}>ER</span>
+                <span style={{ color: "transparent", WebkitTextFillColor: "transparent" }}></span>
               </span>
             </div>
           </div>
@@ -492,16 +492,16 @@ const handleSubmit = async (e) => {
           data-aos-duration="1000"
           data-aos-delay="500"
         >
-          <form onSubmit={handleSubmit} className="p-2 sm:p-4" autoComplete="off">
-  <div className="flex flex-col gap-5">
-    <div className="flex flex-col gap-2">
-      <label htmlFor="nama" className="font-bold text-sm uppercase tracking-wide">
-        Nama Lengkap
-      </label>
+          <form onSubmit={handleSubmit} className="p-2 sm:p-4" autoComplete="off" toolname="kirim_pesan_kontak">
+          <div className="flex flex-col gap-5">
+          <div className="flex flex-col gap-2">
+          <label htmlFor="nama" className="font-bold text-sm uppercase tracking-wide">Nama Lengkap</label>
       <input
         id="nama"
         type="text"
         name="nama"
+        autoComplete='name'
+        aria-label="Masukkan Nama Lengkap Anda"
         placeholder="Masukkan Nama..."
         className="border-2 border-black dark:border-zinc-500 bg-transparent p-2.5 focus:outline-none focus:shadow-[4px_4px_0_#000] transition-all"
         required
@@ -509,13 +509,13 @@ const handleSubmit = async (e) => {
     </div>
 
     <div className="flex flex-col gap-2">
-      <label htmlFor="email" className="font-bold text-sm uppercase tracking-wide">
-        Email
-      </label>
+      <label htmlFor="email" className="font-bold text-sm uppercase tracking-wide">Email</label>
       <input
         id="email"
         type="email"
         name="email"
+        autoComplete='email'
+        aria-label="Masukkan Alamat Email Anda"
         placeholder="Masukkan Email..."
         className="border-2 border-black dark:border-zinc-500 bg-transparent p-2.5 focus:outline-none focus:shadow-[4px_4px_0_#000] transition-all"
         required
@@ -530,6 +530,7 @@ const handleSubmit = async (e) => {
         name="pesan"
         id="pesan"
         rows="6"
+        aria-label="Masukkan Pesan Anda"
         placeholder="Pesan..."
         className="border-2 border-black dark:border-zinc-500 bg-transparent p-2.5 focus:outline-none focus:shadow-[4px_4px_0_#000] transition-all"
         required
