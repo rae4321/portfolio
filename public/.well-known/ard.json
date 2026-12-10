@@ -3,25 +3,28 @@
   "name": "Rae Triadi — Full-Stack Developer Portfolio",
   "description": "Portofolio resmi Rae Triadi, lulusan Teknik Informatika dengan fokus pada pengembangan web modern (React, Laravel, Supabase) dan sistem berbasis Internet of Things (IoT).",
   "url": "https://www.raetriadi.tech",
-  "documentation": "https://www.raetriadi.tech/llms.txt",
-  "resources": [
+  "entries": [
     {
-      "name": "llms.txt",
+      "id": "llms-documentation",
+      "name": "LLMs.txt Documentation",
       "type": "documentation",
+      "description": "Ringkasan struktur profil, proyek unggulan, dan kontak Rae Triadi untuk agen AI.",
       "url": "https://www.raetriadi.tech/llms.txt",
       "mediaType": "text/plain"
     },
     {
-      "name": "sitemap",
+      "id": "sitemap-xml",
+      "name": "XML Sitemap",
       "type": "sitemap",
+      "description": "Daftar seluruh URL halaman dan proyek pada portofolio Rae Triadi.",
       "url": "https://www.raetriadi.tech/sitemap.xml",
       "mediaType": "application/xml"
-    }
-  ],
-  "tools": [
+    },
     {
-      "name": "kirim_pesan_kontak",
-      "description": "Mengirim pesan atau pertanyaan kerja sama langsung ke email Rae Triadi.",
+      "id": "kirim-pesan-kontak",
+      "name": "Kirim Pesan Kontak",
+      "type": "tool",
+      "description": "Formulir WebMCP untuk mengirim pesan atau pertanyaan kerja sama langsung ke email Rae Triadi.",
       "url": "https://www.raetriadi.tech/#kontak"
     }
   ]

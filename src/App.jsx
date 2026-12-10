@@ -31,6 +31,7 @@ import UiverseButton from './components/UiverseButton.jsx';
 import Card from './components/Card';
 import AlertToast from './components/AlertToast';
 import TechBadge from './components/TechBadge';
+import { FaLinkedinIn, FaEnvelope, FaDownload, FaArrowDown } from 'react-icons/fa';
 
 const SplashCursor = lazy(() => import('./components/SplashCursor.jsx'));
 
@@ -158,7 +159,7 @@ function Home() {
               height: 'clamp(360px, 76svh, 760px)',
               filter: 'contrast(1.03) brightness(0.96)',
             }}
-            className="block w-auto max-w-none object-contain object-bottom animate__animated animate__fadeInUp"
+            className="block w-auto max-w-none object-contain object-bottom"
           />
         </div>
 
