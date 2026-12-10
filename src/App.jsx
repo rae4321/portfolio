@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, lazy, Suspense } from 'react';
 import DataImage from "./data";
 import { listTools, listProyek, listSertifikat } from "./data";
 import Lanyard from './components/Lanyard.jsx';
