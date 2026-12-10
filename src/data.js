@@ -114,12 +114,12 @@ export const listTools = [
   },
 ];
 
-import Proyek1 from "/assets/proyek/proyek1.png";
-import Proyek2 from "/assets/proyek/proyek2.png";
-import Proyek3 from "/assets/proyek/proyek3.png";
-import Proyek4 from "/assets/proyek/proyek4.png";
-import Proyek7 from "/assets/proyek/proyek7.png";
-import Proyek8 from "/assets/proyek/proyek8.png";
+import Proyek1 from "/assets/proyek/proyek1.webp";
+import Proyek2 from "/assets/proyek/proyek2.webp";
+import Proyek3 from "/assets/proyek/proyek3.webp";
+import Proyek4 from "/assets/proyek/proyek4.webp";
+import Proyek7 from "/assets/proyek/proyek7.webp";
+import Proyek8 from "/assets/proyek/proyek8.webp";
 
 export const listProyek = [
   {
@@ -191,11 +191,11 @@ export const listProyek = [
 ];
 
 import Sertifikat1 from "/assets/sertifikat/sertifikat1.webp";
-import Sertifikat2 from "/assets/sertifikat/sertifikat2.jpg";
-import Sertifikat3 from "/assets/sertifikat/sertifikat3.jpg";
-import Sertifikat4 from "/assets/sertifikat/sertifikat4.jpeg";
-import Sertifikat5 from "/assets/sertifikat/sertifikat5.jpg";
-import Sertifikat6 from "/assets/sertifikat/sertifikat6.jpg";
+import Sertifikat2 from "/assets/sertifikat/sertifikat2.webp";
+import Sertifikat3 from "/assets/sertifikat/sertifikat3.webp";
+import Sertifikat4 from "/assets/sertifikat/sertifikat4.webp";
+import Sertifikat5 from "/assets/sertifikat/sertifikat5.webp";
+import Sertifikat6 from "/assets/sertifikat/sertifikat6.webp";
 
 export const listSertifikat = [
   {
