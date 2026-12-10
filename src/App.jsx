@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import DataImage from "./data";
 import { listTools, listProyek, listSertifikat } from "./data";
 import Lanyard from './components/Lanyard.jsx';
-import SplashCursor from './components/SplashCursor.jsx';
+const SplashCursor = lazy(() => import('./components/SplashCursor.jsx'));
 import LogoLoop from './components/LogoLoop.jsx';
 import {
   SiReact,
@@ -588,6 +588,7 @@ function App() {
   return (
     <>
       {isDesktop && (
+        <Suspense fallback={null}>
         <SplashCursor
           DENSITY_DISSIPATION={3.5}
           VELOCITY_DISSIPATION={2}
@@ -600,6 +601,7 @@ function App() {
           RAINBOW_MODE={false}
           COLOR="#6bbcff"
         />
+        </Suspense>
       )}
       <Routes>
         <Route path="/" element={<Home />} />
@@ -610,5 +612,4 @@ function App() {
     </>
   );
 }
-
 export default App;
