@@ -22,8 +22,10 @@ const Navbar = () => {
     <div className="logo flex items-center gap-2">
       <Link to="/">
     <img
-        src="/logo_1.png"
+        src="/logo_1.webp"
         alt="Logo Portofolio" 
+        width={120}
+        height={120}
         className="h-30 w-auto object-contain transition-transform duration-300 hover:scale-105"
         />
       </Link>
