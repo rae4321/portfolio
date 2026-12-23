@@ -21,7 +21,7 @@ import {
   SiCloudflare,
   SiCloudflarepages,
 } from 'react-icons/si';
-import { FaLinkedinIn } from 'react-icons/fa';
+import { FaLinkedin } from 'react-icons/fa';
 
 import { listProyek, listSertifikat } from './data';
 import LogoLoop from './components/LogoLoop.jsx';
@@ -523,7 +523,7 @@ function Home() {
 
         <Card
           title="SEND_MESSAGE.EXE"
-          variant="dark"
+          variant="white"
           titleVariant="lime"
           className="sm:max-w-lg w-full mx-auto"
           data-aos="fade-up"
