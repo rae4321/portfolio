@@ -33,8 +33,6 @@ import AlertToast from './components/AlertToast';
 import TechBadge from './components/TechBadge';
 import { FaLinkedinIn, FaEnvelope, FaDownload, FaArrowDown } from 'react-icons/fa';
 
-const SplashCursor = lazy(() => import('./components/SplashCursor.jsx'));
-
 const techLogos = [
   { node: <SiReact />, title: 'React', href: 'https://react.dev', hoverColor: '#61dafb' },
   { node: <SiTailwindcss />, title: 'Tailwind CSS', href: 'https://tailwindcss.com', hoverColor: '#38bdf8' },
